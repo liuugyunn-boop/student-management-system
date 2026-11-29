@@ -1,36 +1,30 @@
 #include <stdio.h>
 #include "StudentInfo.h"
 
-// 用数组当内存数据库
-Student students[MAX_STUDENTS];
-int studentCount = 0; // 记录当前有多少个学生
-
-void addStudent() {
-    if (studentCount >= MAX_STUDENTS) {
-        printf("系统已满，无法添加！\n");
+void addStudent(Node** head) {
+    Student s;
+    printf("请输入学号: ");
+    scanf("%s", s.id);
+    if (findNode(*head, s.id) != NULL) {
+        printf("该学号已存在！\n");
         return;
     }
-    
-    printf("请输入学号: ");
-    scanf("%s", students[studentCount].id);
     printf("请输入姓名: ");
-    scanf("%s", students[studentCount].name);
+    scanf("%s", s.name);
     printf("请输入年龄: ");
-    scanf("%d", &students[studentCount].age);
+    scanf("%d", &s.age);
     
-    studentCount++;
+    insertNode(head, s);
     printf("添加成功！\n");
 }
 
-void listStudents() {
-    if (studentCount == 0) {
-        printf("当前没有任何学生信息。\n");
-        return;
-    }
-    
-    printf("\n--- 学生列表 ---\n");
-    printf("学号\t姓名\t年龄\n");
-    for (int i = 0; i < studentCount; i++) {
-        printf("%s\t%s\t%d\n", students[i].id, students[i].name, students[i].age);
-    }
+void listStudents(Node* head) {
+    printList(head);
+}
+
+void deleteStudent(Node** head) {
+    char id[20];
+    printf("请输入要删除的学号: ");
+    scanf("%s", id);
+    deleteNode(head, id);
 }

@@ -1,6 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Iinclude
-SRC = src/main.c src/StudentInfo.c
+# 新增了 List.c 和 FileIO.c
+SRC = src/main.c src/StudentInfo.c src/List.c src/FileIO.c
 TARGET = app
 
 all: $(TARGET)
